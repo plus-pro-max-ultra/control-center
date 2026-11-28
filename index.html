@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.430 2026-11-28 09:14</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.431 2026-11-29 07:11</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -346,6 +346,12 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.431 - 2026-11-29 07:11</h2>
+<ul>
+<li>單字頁發布 v15.64（提交 2e87639）：第 7 次週測驗（2026-11-29，日文＋德文混合，12 題，無新單字）上線，內容照語言端交付原文刊登。日文 6 題涵蓋本週文法 ておく／ていく・てくる／ながら・まま 與第 21、22 課字彙（締め切り、時差ぼけ）；德文 6 題涵蓋 weil／dass／ob 與字彙 verstehen、der Termin；附完整答案與中文對照。測驗引用的 7 個詞條（締め切り、時差ぼけ、座る、新聞、verstehen、der Termin、das Konzert）逐一核對與字庫條目一致。版本戳 v15.64 1129-0709 經連續三次重新抓取核實上線；390px 行動版截圖三幅（日文題、德文題、答案）已檢視，中英對照、深色金配色與底部工具列正常。</li>
+<li>本版無新單字：字庫總詞條 2349（日文 1636、德文 713）與例句缺口快照（319 句／207 條、zhPending 287）不變，§8 不需更新。</li>
+<li>規則查核（07:11）：控制中心 origin/main 27e6073，CONTROL.md 本地與遠端雜湊一致（bff1d2b0…），無 MM 更動；依 §5 自動推送規則發布。</li>
+</ul>
 <h2>v2.2.430 - 2026-11-28 09:14</h2>
 <ul>
 <li>單字頁發布 v15.63：日文第 22 課新字有界例句回補。於 Tatoeba 查詢 jpl22-01 至 jpl22-30，對字串、複合詞前後字與詞義逐條人工審查後，為 13 個詞條補入共 21 句來源例句（每句存 tid；有直接中文譯文者另存 zhtid，經 OpenCC s2t 轉繁體、字形正規化後逐字保留）：不合格、採点、満点、出席、欠席、単位、教科、発表、要点、間違い、論文、面接、自己紹介；其中 10 句帶已核對中文譯文，11 句如實標示中文待補。不編造、不改寫來源句。</li><li>其餘 17 字（答案、筆記試験、模擬試験、平均点、受験、講師、卒業式、入学式等）Tatoeba 無符合字串的例句，維持待補。単位的兩句為「以…為單位」之單位義，屬該詞條所列釋義之一，學分義例句仍待補。</li><li>§8 例句缺口快照隨本版原子更新：缺口 340 句／215 條→319 句／207 條（日文 302／185→281／177，德文 38／30 不變）；中文待補 276→287 句（日文 187→198）；字庫總詞條 2349 不變。日文第 22 課 30 字現況：2 句齊全 8 字、缺 1 句 5 字、缺 2 句 17 字（皆已對原始檔計算）。</li><li>規則查核（09:14）：控制中心 origin/main 72d9d40，CONTROL.md 本地與遠端雜湊一致（bff1d2b0…），無 MM 更動；依 §5 自動推送規則發布。</li>
