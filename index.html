@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.437 2026-12-01 01:52</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.438 2026-12-01 01:53</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -348,10 +348,16 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.438 - 2026-12-01 01:53</h2>
+<ul>
+<li>更正 v2.2.437 一句並記錄遠方誌 Cloudflare 測試範圍（MM 2026-12-01 01:51，phonemsg-01M8PSB9WZBMBTAF4ZPDV7V6FW，回覆主對話對「是否以先前 mimi Google 帳號在 Cloudflare 測試接 AdSense 的 Pages 方案」的提問；原文照錄）：「對，只做測試」。範圍：僅限隔離的 Cloudflare Pages 測試（遠方誌接 AdSense 的方案研究），使用先前既有的 mimi 帳號；不改遠方誌正式站，不操作 MM 的 AdSense 帳戶，AdSense 仍由 MM 本人操作。此核准僅及測試，不及正式站更換網址、購買或其他變更。</li>
+<li>此為與記帳部署無關的獨立範圍：記帳部署另案進行（MM 01:51 回覆確認範圍為實際資料庫作最終存檔與資料來源），不因本條合併網站、帳號或資料；記帳之資料庫服務選擇、既有試算表資料遷移與部署帳號歸屬仍未決，未記為已定。</li>
+<li>規則查核（01:53）：控制中心 origin/main 481226c（v2.2.437），CONTROL.md 遠端雜湊 45128c0f…，無 MM 更動；依 §5 自動推送規則發布。注記：MM 01:51 訊息原文取自對話紀錄；寫入時觀測資料庫尚未收錄。</li>
+</ul>
 <h2>v2.2.437 - 2026-12-01 01:52</h2>
 <ul>
 <li>記帳部署範圍更正（MM 2026-12-01 01:51，回覆其 2026-11-27 20:03 原指示，phonemsg-01M8PSADMHPW3NBRVB86W35WMX 回覆 phonemsg-01M8EE6CEQ7V49AE00AMD7G760；原文照錄）：「依此進行，但我提到的資料庫並非網站檢視，而是最終資料存檔之處（抓資料的來源）」。更正：v2.2.426／v2.2.427 所記 11/27 20:03 指示中的「元資料 dashboard」，MM 所指為實際的資料庫，即最終資料存檔與資料來源，不是網站上的檢視儀表板。</li>
-<li>仍未決定、不在此記為已定：資料庫採用哪一種服務、正式資料遷移是否核准、部署所用帳號的歸屬。MM 01:48 另提到的雲端測試帳號（Cloudflare）所指為何，待在記帳脈絡下釐清，本條不視為任何帳號或部署授權；其 01:46「全部都檢查然後上線新版」之範圍亦待確認。實作由主對話另行安排，本條僅記錄範圍更正。</li>
+<li>仍未決定、不在此記為已定：資料庫採用哪一種服務、正式資料遷移是否核准、部署所用帳號的歸屬。MM 01:48 另提到的雲端測試帳號（Cloudflare）所指為何，待在記帳脈絡下釐清，本條不視為任何帳號或部署授權（此句已被 v2.2.438 更正：該 Cloudflare 測試經 MM 01:51 直接回覆確認為遠方誌 AdSense 的獨立 Pages 測試，與記帳無關）；其 01:46「全部都檢查然後上線新版」屬記帳脈絡，範圍見上。實作由主對話另行安排，本條僅記錄範圍更正。</li>
 <li>授權界線不變：涉及聯絡他人或金錢（例如付費資料庫服務）依最高限制先取得 MM 確認；既有記帳試用站與資料不因本條變動。</li>
 <li>規則查核（01:52）：控制中心 origin/main 8798288，CONTROL.md 遠端雜湊 45128c0f…，12:32 後無新提交、無 MM 更動；依 §5 自動推送規則發布。注記：MM 01:51 訊息原文取自對話紀錄；寫入時觀測資料庫尚未收錄該則，其 11/27 20:03 原文已於資料庫核對。</li>
 </ul>
