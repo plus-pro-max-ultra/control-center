@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.458 2026-12-01 20:27</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.459 2026-12-01 22:30</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -165,6 +165,9 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 <li>暫存匯入檢核（2026-11-13，v15.18–v15.20 撤回教訓）：提交收錄前逐筆檢核——（1）去重：以原形小寫對現有字庫全部詞條比對（含去除 der/die/das 後比對），重複者依 v14.51「ya→de-287」先例記錄略過、不建新條；（2）核心資料：詞性／複數／音標／釋義須出自該詞本身之詞典條目（de.wiktionary／Duden／DWDS 等），複合詞推定或近義詞條目不算核實，無來源者保留暫存、不收錄；（3）例句僅採已核對來源句，缺句或缺譯標待補，不編造。</li>
 </ul>
 <h2 id="s10">10. 目前狀態</h2>
+<ul>
+<li><strong>2026-12-01（v2.2.459）— 記帳網站：金額加 $ 與符號色、移除多餘敘述、分類排序改拖曳模式</strong>：三需求併批。（1）依 phonemsg-01M8RZM510TEDRGJVC8CA0K2KA：首頁圖卡數字加符號色（今日花費紅、預算已用紅、應記款淨額正綠負紅，三餐格不動）；全站金額前加半形「$」（MM 原文全形「＄」，統一用半形），例外：後接「元」或自訂幣別者不加。新增共用 formatter money$ / moneySigned$（format.js），逐畫面套用（記帳、紀錄、分析、應記款、預算、設定、對話框、結清挑選；CSV 不動）。（2）依 phonemsg-01M8RZRSZA6ZMRE7Y4XM9W9BAQ 移除多餘敘述：分析頁的基準說明行（依認列日期/依實際收付款 · 不代表銀行餘額）、分析頁應記款/分期認列說明框（notebox）、應記款頁淨額說明括註（正＝別人欠我…）。保留：操作提示（設定分類排序說明、匯出匯入說明、離線同步提示）、錯誤與空態、對話框操作資訊。（3）依 phonemsg-01M8RZW5BFZYPSXTEN69PWXXAV：分類管理移除永駐上下箭頭，改「排序」按鈕進入拖曳模式——原按鍵（編輯/刪除）消失、每列與群組顯示三橫線拖手（≡）、只能從拖手開始拖（touch-action: none 保住頁面捲動）、pointer events 實作、靠近邊緣自動捲動、「完成」離開。子分類限同主分類內移動，主分類整組移動。存 settings 文件同原機制。修正過程：剩餘 $-85 顯示改 moneySigned$（−$85）、pointer capture 不可靠改 document 層監聽、應記款列 .v 顏色特異性覆蓋、catgroup-h 改 flex-start。測試：dollar.mjs（$/顏色/元例外全過）、catdnd.mjs（滑鼠子項拖曳、群組拖曳、CDP 觸控拖曳、自動捲動、模式切換全過並寫入 store）、title3/loan2/rn/seg/catdel 回歸全過。commit f3b5b5c，部署 sha256 五檔核對一致，390px 截圖驗證。試用站未動。</li>
+</ul>
 <ul>
 <li><strong>2026-12-01（v2.2.458）— 記帳網站：所有記帳類型名稱比照辦理（選填）</strong>：依使用者 phonemsg-01M8RRZH4BZZZ9N7APYG6QNKQB，支出以外的所有類型（收入、應記款四種＋結清、更多/其他分頁、排程）名稱全面改為選填。留空時資料層級存空字串，顯示層級由 dispTitle 依序回退：名稱 → 子分類 → 主分類 → 類型標籤（應記款去掉「應記款・」前綴）。三餐無獨立名稱欄位，餐別本身即名稱，不另動。匯入驗證同步放寬（缺少名稱不再擋），CSV 匯出維持原始值可來回。表單 #txTitle 移除 required 屬性與動態切換。測試 title3.mjs 驗證：支出/收入/代墊空名稱存檔成功、日/紀錄/應記款/結清挑選各處皆顯示回退標題、結清流程無誤、4 筆紀錄完好；regression：loan2 / rn / seg / catdel 全過。commit e3bb88f，部署至 bookkeeping-6d539.web.app，sha256 三檔核對一致。試用站未動。</li>
 </ul>
@@ -373,6 +376,15 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.459 — 2026-12-01</h2>
+<h3>記帳網站</h3>
+<ul>
+<li>首頁圖卡數字加符號色（今日花費紅、預算已用紅、應記款淨額正綠負紅；三餐格不動）</li>
+<li>全站金額前加半形 $，後接「元」或自訂幣別者除外；新增共用 formatter money$ / moneySigned$</li>
+<li>移除多餘敘述：分析頁基準說明行、分析頁應記款/分期說明框、應記款淨額括註</li>
+<li>分類排序改拖曳模式：「排序」按鈕進入、三橫線拖手 ≡、原按鍵隱藏、pointer events＋邊緣自動捲動、僅拖手可觸發（touch-action: none）、「完成」離開；箭頭移除</li>
+<li>測試 dollar/catdnd 新增全過，title3/loan2/rn/seg/catdel 回歸全過；commit f3b5b5c，sha256 核對一致；試用站未動</li>
+</ul>
 <h2>v2.2.458 — 2026-12-01</h2>
 <h3>記帳網站</h3>
 <ul>
