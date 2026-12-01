@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.453 2026-12-01 16:50</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.454 2026-12-01 17:08</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -166,6 +166,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul>
 <h2 id="s10">10. 目前狀態</h2>
 <ul>
+<li>記帳 2026-12-01 17:07 新站功能上線「分類排序設定」（MM 16:56 指示：增加類別的排序設定，經主代理轉述，phonemsg-01M8RDK5JZVWC83TV8V8RJWNQ6。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit df6d6b1，線上 index.html、styles.css、app.js 與提交內容雜湊一致）：設定 → 分類管理的清單改為依「支出／收入」小節、再依主分類群組顯示；每個主分類群組與每個子分類列都有上下箭頭可調整順序（選箭頭而非拖曳：iOS 上拖曳易與捲動衝突，箭頭鈕 44px 點按穩定；到頂／到底的箭頭自動停用，無無效按鈕）。順序存入資料庫 settings 文件的 categories 陣列；記一筆、紀錄篩選、預算等所有分類選單本來就讀同一陣列，因此立即依新順序排列，不需另改。點按即時更新畫面（樂觀更新）並寫入資料庫，失敗會還原並提示；離線時照全站慣例先存本機待同步。390px 實測：子分類上移、主分類群組上移（整組帶子分類）後清單、資料庫文件、記一筆主分類與子分類選單順序一致；收入小節不受支出排序影響；邊界按鈕確實停用；無頁面錯誤。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 16:49 新站更新上線「輸入欄聚焦不再觸發 iOS 自動放大」（MM 回報：點部分輸入欄時頁面會局部放大，經主代理轉述，phonemsg-01M8RCG5FPA6EE9BNJFZJ7ZBTR。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit 17fd83d，線上 styles.css 與提交內容雜湊一致）：根因是 iOS Safari 對聚焦時字級小於 16px 的輸入欄會自動放大頁面；v4.6 起記一筆各列與設定頁欄位依 MM 的設計用 15px，蓋過了早先的全局 16px 規則。修法：不動 viewport（保留 MM 要的雙指縮放），只在「聚焦期間」把字級補到 16px（!important 專對 :focus），未聚焦外觀完全維持 15px 設計；大金額欄本就已 ≥16px，例外維持 hero 字級不被縮小。390px 實測：七個畫面、紀錄篩選列、記一筆五個分頁（含認列排程展開）、預算與分類改名對話框的全部可聚焦欄位，聚焦字級皆 ≥16px（txTitle 14→16、大金額維持 22px），未聚焦外觀不變，截圖確認版面無位移。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 12:24 新站更新上線「分析數字配色統一與刪除按鍵修復」（MM 12:12 兩項回報：分析中原本有顏色的數字不是零之後顏色變白；紅字刪除相關按鍵點擊沒反應（刪除類別、刪除交易等），經主代理轉述，phonemsg-01M8QWVZ35P7HBRFS45M0457B5。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit ec58318，線上 index.html、styles.css、app.js 與提交內容雜湊一致）：一、分析配色：根因是費用側金額從未加語意色樣式（只有收入側寫死綠色），現金基準下綠色「收回 +0」旁會出現白色「代墊 −N」，正是 MM 看到的「零有顏色、非零變白」。已統一：費用統計卡與代墊／轉付卡加紅色、與上期比較各列收入綠／費用紅／結餘依正負、期間明細負數列紅色。二、刪除無反應：模擬環境實測點擊事件、綁定、命中測試全部正常，失效按鍵與可用的「編輯」走同一委派；唯一差異是所有失效按鍵都呼叫 window.confirm()，而編輯用 &lt;dialog&gt;。iOS Safari 有原生確認框靜默回傳 false、不彈窗的已知問題（MDN 建議改用 &lt;dialog&gt;）。已將全站 window.confirm() 換成站內確認對話框（標題、訊息、取消、紅色刪除鈕），涵蓋刪除類別、刪除交易、刪除收據、資料匯入、複製預算、刪除預算與未儲存關閉確認；設計規則新增：本 app 一律禁用 window.confirm()，需確認時一律用站內對話框。模擬資料手機寬度 390px 實測：分類刪除經對話框確認後完成（輕點與點擊兩模式）、取消不刪除、紀錄列刪除交易完成；分析兩種基準配色正確（收入綠、費用紅、收回 +0 綠、代墊 −450 紅）；分類改名、三餐分頁、應記款流程回歸測試全數通過。若 MM 實機仍回報刪除無反應，下一步需實機記錄。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 12:11 新站更新上線「三餐金額顯示與名稱列高度」（MM 12:08 兩項指示：首頁三餐價格的負號改為金錢標；記一筆的名稱列上下高度要與一般列相同，經主代理轉述，phonemsg-01M8QWMRMCCTTFC6P0K24YZ9E3。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit ba761e8，線上 index.html、app.js 與提交內容雜湊一致）：一、首頁三餐格的價格不再以負號開頭，改為金額加幣別（如「300 元」），與站內其他金額的幣別顯示一致（有設幣別代碼時隨設定）。二、記一筆的「名稱」列由上下排列的輸入區改為一般單列欄位（左標籤、右輸入），實測列高與分類／支付方式列相同（390px 寬下均為 49px、上下留白一致）。模擬資料手機寬度實測：三餐格顯示「80 元」「300 元」、名稱列高度對齊；三餐分頁、應記款、分類改名回歸測試通過。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
@@ -366,6 +367,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.454 - 2026-12-01 17:07</h2>
+<ul>
+<li>記帳新站：新增分類排序設定——設定的分類清單依類型與主分類分組，主分類群組與子分類均可用上下箭頭調整順序；順序存入資料庫，記帳／篩選／預算選單同步依此排列（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
+</ul>
 <h2>v2.2.453 - 2026-12-01 16:49</h2>
 <ul>
 <li>記帳新站：輸入欄聚焦時補到 16px（僅聚焦期間），消除 iOS 點輸入欄自動放大頁面；未聚焦維持 15px 設計、雙指縮放保留（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
