@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.450 2026-12-01 11:55</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.451 2026-12-01 12:12</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -166,6 +166,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul>
 <h2 id="s10">10. 目前狀態</h2>
 <ul>
+<li>記帳 2026-12-01 12:11 新站更新上線「三餐金額顯示與名稱列高度」（MM 12:08 兩項指示：首頁三餐價格的負號改為金錢標；記一筆的名稱列上下高度要與一般列相同，經主代理轉述，phonemsg-01M8QWMRMCCTTFC6P0K24YZ9E3。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit ba761e8，線上 index.html、app.js 與提交內容雜湊一致）：一、首頁三餐格的價格不再以負號開頭，改為金額加幣別（如「300 元」），與站內其他金額的幣別顯示一致（有設幣別代碼時隨設定）。二、記一筆的「名稱」列由上下排列的輸入區改為一般單列欄位（左標籤、右輸入），實測列高與分類／支付方式列相同（390px 寬下均為 49px、上下留白一致）。模擬資料手機寬度實測：三餐格顯示「80 元」「300 元」、名稱列高度對齊；三餐分頁、應記款、分類改名回歸測試通過。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 11:54 新站更新上線「應記款選擇器改單列分段樣式」（MM 11:51 看了圖塊版後指示：要開關式分段控制而非大方塊——選項同一列、選中的才上色、不要說明小字、排版比照分類／支付方式那種單列欄位，經主代理轉述，phonemsg-01M8QVNB4825DP8E5T77833EZT。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit aa812fc，線上 index.html、styles.css、app.js 與提交內容雜湊一致）：記一筆「應記款」的「操作」（新增／結清）與「方向」（代墊／代收／應付／應收）改為單列分段控制，放在一般欄位列裡（左標籤、右控制），只顯示名稱、無說明小字，選中項以琥珀底色標示。此單列分段控制取代先前方塊版，仍為全站標準選擇元件（styles.css 的 .tiles，用法註解已同步更新）。以模擬資料在手機寬度 390px 實測：四方向建立、三筆部分結清、報表數字（現金基準淨額 −700、會計基準淨額 900、應記款淨額 +1,600）與舊紀錄編輯均維持正確；分頁預設與應記款流程回歸測試通過。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 11:39 新站更新上線「應記款圖塊操作與改名」（MM 11:28 重新設計記一筆的賒款操作：操作移到金額上方、方向改四種圖塊、結清直接選筆；11:29 指示方形圖塊選擇器成為全站標準元件並記入設計規則；11:37「賒款」改名「應記款」。經主代理轉述，原文由主代理核對。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commits 706c82a＋ad2cf07，線上 index.html、app.js、ledger.js、format.js、styles.css 與提交內容雜湊一致）：一、記一筆「應記款」分頁改為方形圖塊操作：「新增／結清」圖塊移到金額上方；新增時四種方向同為圖塊：代墊＝他人支出（沿用舊代墊）、代收＝他人收入（實際收款、非我的收入）、應付＝我的支出（舊他人替我墊付）、應收＝我的收入；結清時不選方向，直接從全部未結清款項（標示種類）選一筆結清，可全部或部分。二、所有使用者可見的「賒款」改名「應記款」：記一筆分頁、日畫面橫條、應記款畫面標題與更多選單、紀錄篩選、分析措辭、型別名稱；資料鍵值不變，舊紀錄不需轉換。三、方形圖塊選擇器做成可重用元件（styles.css 的 .tiles，c2／c3／c4 欄，附用法註解），依 MM 指示記為本 app 設計規則：日後全站類似的選擇一律使用此元件。以模擬資料在手機寬度 390px 實測：四種方向建立的現金流動正確，部分結清三筆正確；報表數字：現金基準收入 50／費用 100／收回 400／代墊與轉付 1,050／淨額 −700，會計基準收入 1,200／費用 300／淨額 900，應記款淨額 +1,600（待收 2,050、待還 450）；編輯舊「應收」紀錄正確落在應記款分頁。回歸測試（分類改名、三餐分頁預設、分類刪除、應記款流程、四頁無效引用稽核）全數通過。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 11:10 新站跟進更新（MM 11:08「兩種操作同時都會影響目前的代收款欄（改為賒款，有正負之分，me-based）」，經主代理轉述，原文由主代理核對；上線依 MM 10:52「做完後直接上線」，agent-reported；commit 82df7bb，線上 index.html、app.js、ledger.js 與提交內容雜湊一致）：原「待收款」欄改為單一「賒款」淨額，以我為準有正負（別人欠我為正、我欠別人為負），記帳日畫面橫條與「更多 → 賒款」畫面頂部都顯示淨額，明細仍分「別人欠我（待收）」「我欠別人（待還）」。他人替我墊付之計費用語意經 MM 確認（phonemsg-01M8QS67JCZVMTSPA7JKP7B068）。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
@@ -363,6 +364,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.451 - 2026-12-01 12:11</h2>
+<ul>
+<li>記帳新站：首頁三餐價格改為金額加幣別（不再用負號）；記一筆「名稱」列改為一般單列欄位、高度與其他列一致（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
+</ul>
 <h2>v2.2.450 - 2026-12-01 11:54</h2>
 <ul>
 <li>記帳新站：應記款的操作與方向選擇器改為單列分段控制（比照一般欄位列、無說明小字），取代方塊版並仍為全站標準元件（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
