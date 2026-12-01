@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.446 2026-12-01 10:59</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.447 2026-12-01 11:07</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -166,6 +166,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul>
 <h2 id="s10">10. 目前狀態</h2>
 <ul>
+<li>記帳 2026-12-01 11:07 新站更新上線「賒款」（MM 10:55 至 11:03 數則 iMessage：墊付改為賒款、含我先墊付與他人替我墊付、可新增或結清先前某筆；上線依 MM 10:52「做完後直接上線」，主代理判讀沿用；他人替我墊付於建立時計入費用（會計基準），為主代理採用的對稱預設，MM 尚未明確回覆，agent-reported；commit ae63754，線上 index.html、app.js、ledger.js、format.js 與提交內容雜湊一致）：記一筆「代墊」分頁改為「賒款」，可選方向與「新增一筆／結清先前某筆」；我先墊付沿用舊代墊（實際付款＋應收，舊資料不需轉換）；他人替我墊付為新型別（建立時無現金流動、計入費用、產生待還款，之後每筆還款是實際付款）；待收／待還畫面、日畫面、分析備註同步。試用站尚未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 10:58 新站更新上線（MM 10:57「三餐支出改為三餐並移到最左並設為點加號的預設」，iMessage 原文已核對；上線依 MM 10:52「做完後直接上線」，由主代理判讀沿用，agent-reported；commit cc8f1ef，線上 index.html、app.js 與提交內容雜湊一致）：記一筆視窗的「三餐支出」分頁改名為「三餐」、移到最左，新增交易預設選三餐。這是分頁不是分類，沒有改任何資料。試用站與賒款尚未處理，等 MM 回覆。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 10:54 新站更新上線（MM 10:20 至 10:52 數則 iMessage 指示，10:52「做完後直接上線」，iMessage 原文已核對；commit ca893aa，線上 styles.css／app.js／ledger.js 與提交內容雜湊一致，agent-reported）：一、記一筆與設定頁字級縮小、記一筆每行上下留白縮小；二、全站加 touch-action: manipulation，避免雙擊放大與點按延遲；三、畫面內容沒變時不再換掉按鈕，避免點按被吃掉；四、分類新增「編輯」可改主分類／子分類名稱，並同步改寫相符的交易與預算（先寫交易與預算、最後寫設定）。試用站尚未更新，待 MM 確認授權。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳「全月總預算」上線（MM 2026-12-01 09:21 回報「記帳的預算無法設定全月總預算」、09:25 核准上線並授權試用站部署，iMessage 已核對；agent-reported）：原因是 App 只有分類預算、總預算只是各分類加總，無法單獨設全月上限。修正：設定預算的主分類第一項為「全月總預算（所有支出）」，涵蓋當月全部支出，各分類預算視為其內子限額；未設全月總預算時行為不變。備份匯入與複製上月預算同步支援；資料格式、規則、既有紀錄未動。新站 https://bookkeeping-6d539.web.app 於 09:26 由 main 合併（commit ac7c971）自動部署，線上 6 個檔案與 repo 位元組一致；試用站 https://bookkeeping-trial.web.app 於 09:33 以 mimi 帳號 Firebase CLI 部署（僅 Hosting，js/app.js 與 js/ledger.js 變動；登入已登出），線上檔案與建置一致，4 筆試用紀錄仍為共 4 筆。已用模擬資料在手機寬度實測：設 9,000 全月總預算並加餐飲 3,000，總額維持 9,000、剩餘與日檢視同步；新站線上因需登入未做資料寫入測試。</li>
@@ -359,6 +360,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.447 - 2026-12-01 11:08</h2>
+<ul>
+<li>記帳新站：代墊改為賒款（我先墊付／他人替我墊付、新增或結清）（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
+</ul>
 <h2>v2.2.446 - 2026-12-01 10:59</h2>
 <ul>
 <li>記帳新站：記一筆「三餐」分頁移到最左並設為新增預設（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
