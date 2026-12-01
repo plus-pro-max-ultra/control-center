@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.455 2026-12-01 17:14</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.456 2026-12-01 18:25</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -166,6 +166,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul>
 <h2 id="s10">10. 目前狀態</h2>
 <ul>
+<li>記帳 2026-12-01 18:24 新站更新上線「名稱欄標籤與範例文字」（MM 指示：標籤叫名稱就好、範例去掉，經主代理轉述，phonemsg-01M8RJ374G7HNJ0ZWZP52GV74Q。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit cdf86dd，線上 index.html、app.js 與提交內容雜湊一致）：記一筆的「名稱」欄標籤一律顯示「名稱」（移除上一版的「（可留白，預設顯示子分類）」），並移除欄內「例如 月費、薪資…」的範例提示文字。記一筆只有這一個名稱欄（三餐為餐別選單、備註無範例文字），各分頁行為一致：支出仍非必填、留白顯示子分類，收入等其他類型仍必填。設定頁的範例提示（幣別、分類新增）不在本次指示範圍，維持原樣。390px 實測：支出與收入分頁標籤皆為「名稱」、無範例文字，支出可留白儲存、收入空白仍被擋下；版面與其他標準列一致。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 17:14 新站更新上線「支出名稱改為非必填」（MM 指示：支出的名稱改為非必填，若無以子分類顯示；並補充「資料層級留空」。經主代理轉述，phonemsg-01M8RDXME1MWKFJ6WEXH2FADCD、phonemsg-01M8RDY31X8QBH3T1JE4DDG6DK。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit f6d54d6，線上 app.js、ledger.js 與提交內容雜湊一致）：記一筆「支出」分頁的名稱欄不再必填（標籤改為「名稱（可留白，預設顯示子分類）」，收入等其他類型維持必填）；留白儲存時資料層級的名稱保持空白，不寫入子分類；所有顯示位置（記帳日畫面、紀錄、分析明細與提示、應記款、排程、結清選擇器）改經統一的顯示函式，名稱空白時即時以子分類遞補，日後分類改名會自動跟隨；匯出 CSV 維持原始（空白）值，匯入驗證同步放寬支出空名稱，確保匯出再匯入可往返；既有紀錄不受影響。390px 實測：支出留白儲存成功且資料庫中 title 為空字串、日畫面與紀錄顯示子分類且副標不再重複子分類名、收入空白仍被擋下無法儲存；分類改名與應記款流程回歸測試通過。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 17:07 新站功能上線「分類排序設定」（MM 16:56 指示：增加類別的排序設定，經主代理轉述，phonemsg-01M8RDK5JZVWC83TV8V8RJWNQ6。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit df6d6b1，線上 index.html、styles.css、app.js 與提交內容雜湊一致）：設定 → 分類管理的清單改為依「支出／收入」小節、再依主分類群組顯示；每個主分類群組與每個子分類列都有上下箭頭可調整順序（選箭頭而非拖曳：iOS 上拖曳易與捲動衝突，箭頭鈕 44px 點按穩定；到頂／到底的箭頭自動停用，無無效按鈕）。順序存入資料庫 settings 文件的 categories 陣列；記一筆、紀錄篩選、預算等所有分類選單本來就讀同一陣列，因此立即依新順序排列，不需另改。點按即時更新畫面（樂觀更新）並寫入資料庫，失敗會還原並提示；離線時照全站慣例先存本機待同步。390px 實測：子分類上移、主分類群組上移（整組帶子分類）後清單、資料庫文件、記一筆主分類與子分類選單順序一致；收入小節不受支出排序影響；邊界按鈕確實停用；無頁面錯誤。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
 <li>記帳 2026-12-01 16:49 新站更新上線「輸入欄聚焦不再觸發 iOS 自動放大」（MM 回報：點部分輸入欄時頁面會局部放大，經主代理轉述，phonemsg-01M8RCG5FPA6EE9BNJFZJ7ZBTR。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit 17fd83d，線上 styles.css 與提交內容雜湊一致）：根因是 iOS Safari 對聚焦時字級小於 16px 的輸入欄會自動放大頁面；v4.6 起記一筆各列與設定頁欄位依 MM 的設計用 15px，蓋過了早先的全局 16px 規則。修法：不動 viewport（保留 MM 要的雙指縮放），只在「聚焦期間」把字級補到 16px（!important 專對 :focus），未聚焦外觀完全維持 15px 設計；大金額欄本就已 ≥16px，例外維持 hero 字級不被縮小。390px 實測：七個畫面、紀錄篩選列、記一筆五個分頁（含認列排程展開）、預算與分類改名對話框的全部可聚焦欄位，聚焦字級皆 ≥16px（txTitle 14→16、大金額維持 22px），未聚焦外觀不變，截圖確認版面無位移。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
@@ -368,6 +369,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.456 - 2026-12-01 18:24</h2>
+<ul>
+<li>記帳新站：記一筆「名稱」欄標籤改回單純「名稱」，移除欄內範例提示文字；支出維持非必填、收入等維持必填（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
+</ul>
 <h2>v2.2.455 - 2026-12-01 17:14</h2>
 <ul>
 <li>記帳新站：支出的「名稱」改為非必填；留白時資料層級保持空白，各畫面顯示自動以子分類遞補（分類改名會跟隨）；收入等其他類型維持必填（細節見 §10 最新一條）。僅記帳 App 變動；控制中心規則未修改。</li>
