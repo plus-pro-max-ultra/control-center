@@ -1,0 +1,12 @@
+import http from 'http'; import fs from 'fs'; import path from 'path'; import puppeteer from 'puppeteer-core';
+const [,, root, port, out] = process.argv;
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
+const srv=http.createServer((q,s)=>{let p=path.join(root,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);fs.readFile(p,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':mime[path.extname(p)]||'text/plain'});s.end(d)})}).listen(+port);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});
+const pg=await b.newPage(); await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto(`http://localhost:${port}/index.html`,{waitUntil:'networkidle0'}); const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(500);
+await pg.evaluate(()=>document.querySelector('[data-tab="settings"]').click()); await w(400);
+const r=await pg.evaluate(()=>[...document.querySelectorAll('#settings label,#settings input,#settings select,#settings button,#settings .t,#settings h2,#settings .sub,#settings p')].filter(e=>e.offsetParent).map(e=>e.tagName+'.'+(e.id||e.className)+' '+getComputedStyle(e).fontSize+' '+e.textContent.trim().slice(0,10)));
+console.log(r.join('\n'));
+await pg.evaluate(()=>document.getElementById('catType').scrollIntoView());await w(200);
+await pg.screenshot({path:out}); await b.close(); srv.close();

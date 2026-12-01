@@ -1,0 +1,46 @@
+import http from 'http'; import fs from 'fs'; import path from 'path'; import puppeteer from 'puppeteer-core';
+const [,, root, out, port='8811'] = process.argv;
+const L = await import(path.resolve(root,'js/ledger.js'));
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
+const srv=http.createServer((q,s)=>{let p=path.join(root,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);fs.readFile(p,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':mime[path.extname(p)]||'text/plain'});s.end(d)})}).listen(+port);
+fs.mkdirSync(out,{recursive:true});
+const ymd=L.toISODate(new Date()); const month=ymd.slice(0,7);
+const seed={};
+const t=L.buildTransaction({type:'expense',date:ymd,title:'午餐',total:L.parseAmount('120'),categoryParent:'餐飲',categoryChild:'便當',paymentMethod:'現金',note:'',recognition:undefined},undefined);
+seed['users/u1/transactions/a1']={...t,createdAt:new Date().toISOString()};
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});
+const rep={};
+const pg=await b.newPage(); const errs=[]; pg.on('pageerror',e=>errs.push(String(e))); pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.evaluateOnNewDocument(s=>{window.__fs=JSON.parse(s);},JSON.stringify(seed));
+await pg.goto(`http://localhost:${port}/index.html`,{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,500));
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+await pg.evaluate(()=>document.querySelector('[data-tab="budget"]').click()); await w(400);
+await pg.screenshot({path:out+'/1-empty.png'});
+// open new budget dialog
+const btn=await pg.evaluate(()=>{const x=[...document.querySelectorAll('#budget button')].find(e=>/設定|新增|＋|\+/.test(e.textContent));x?.click();return x?.textContent.trim()}); await w(300);
+rep.btn=btn;
+rep.opts=await pg.evaluate(()=>[...document.querySelectorAll('#bParent option')].map(o=>o.textContent));
+await pg.evaluate(()=>{const s=document.getElementById('bParent');s.value='';s.dispatchEvent(new Event('change'));}); await w(200);
+rep.childHidden=await pg.evaluate(()=>getComputedStyle(document.getElementById('bChild').closest('.field')).display);
+await pg.evaluate(()=>{const a=document.getElementById('bAmount');a.value='9000';a.dispatchEvent(new Event('input'));}); await w(100);
+await pg.screenshot({path:out+'/2-dialog-total.png'});
+await pg.evaluate(()=>document.getElementById('budgetForm')?.requestSubmit());await w(500);
+rep.err=await pg.evaluate(()=>document.getElementById('budgetError').textContent);
+await pg.screenshot({path:out+'/3-after-total.png'});
+rep.store=await pg.evaluate(()=>Object.entries(window.__fs).filter(([k])=>k.includes('budgets')));
+// add a category budget too
+await pg.evaluate(()=>[...document.querySelectorAll('#budget button')].find(e=>/設定|新增|＋|\+/.test(e.textContent))?.click()); await w(300);
+await pg.evaluate(()=>{const s=document.getElementById('bParent');s.value='餐飲';s.dispatchEvent(new Event('change'));document.getElementById('bAmount').value='3000';}); await w(100);
+await pg.evaluate(()=>document.getElementById('budgetForm')?.requestSubmit());await w(500);
+await pg.screenshot({path:out+'/4-both.png'});
+rep.text=await pg.evaluate(()=>document.getElementById('budgetContent').innerText);
+await pg.evaluate(()=>document.querySelector('[data-tab="day"]').click()); await w(300);
+rep.dayStrip=await pg.evaluate(()=>document.getElementById('budgetStrip').innerText);
+await pg.screenshot({path:out+'/5-day.png'});
+// edit total
+await pg.evaluate(()=>document.querySelector('[data-tab="budget"]').click()); await w(300);
+await pg.evaluate(()=>document.querySelector('[data-bedit]').click()); await w(300);
+rep.editSel=await pg.evaluate(()=>[document.getElementById('bParent').value,document.getElementById('bAmount').value,document.getElementById('budgetTitle').textContent]);
+rep.errs=errs;
+console.log(JSON.stringify(rep,null,1)); await b.close(); srv.close();

@@ -1,0 +1,21 @@
+import http from 'http'; import fs from 'fs'; import path from 'path'; import puppeteer from 'puppeteer-core';
+const [,, root, port='8863'] = process.argv;
+const L = await import(path.resolve(root,'js/ledger.js'));
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
+const srv=http.createServer((q,s)=>{let p=path.join(root,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);fs.readFile(p,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':mime[path.extname(p)]||'text/plain'});s.end(d)})}).listen(+port);
+const ymd=L.toISODate(new Date()); const seed={};
+const e1=L.buildTransaction({type:'expense',date:ymd,title:'午餐',total:L.parseAmount('300'),categoryParent:'餐飲',categoryChild:'外食',paymentMethod:'現金',initialDate:ymd},undefined);
+seed['users/u1/transactions/e1']={...e1,createdAt:new Date().toISOString()};
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});
+const pg=await b.newPage(); await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.evaluateOnNewDocument(s=>{window.__fs=JSON.parse(s);},JSON.stringify(seed));
+await pg.goto(`http://localhost:${port}/index.html`,{waitUntil:'networkidle0'}); const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(600);
+await pg.evaluate(()=>document.querySelector('[data-tab="records"]').click()); await w(400);
+// records-row delete button
+const btn=await pg.$('#recordsTable [data-delete]'); await pg.evaluate(()=>document.querySelector('#recordsTable [data-delete]').click()); await w(400);
+console.log('rec-del confirmOpen',await pg.evaluate(()=>document.getElementById('confirmDialog').open));
+await pg.screenshot({path:'/tmp/bk/h/t-confirm.png'});
+await pg.evaluate(()=>document.getElementById('confirmOk').click()); await w(500);
+console.log('records after',await pg.evaluate(()=>Object.keys(window.__fs).filter(k=>k.includes('/transactions/')).length),'toast',await pg.evaluate(()=>document.getElementById('toast').textContent));
+console.log('errs',errs); await b.close(); srv.close();

@@ -1,0 +1,17 @@
+import http from 'http'; import fs from 'fs'; import path from 'path'; import puppeteer from 'puppeteer-core';
+const [,, root, port='8882'] = process.argv;
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
+const srv=http.createServer((q,s)=>{let p=path.join(root,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);fs.readFile(p,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':mime[path.extname(p)]||'text/plain'});s.end(d)})}).listen(+port);
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});
+const pg=await b.newPage(); await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+pg.on('pageerror',e=>console.log('ERR',e.message));
+await pg.goto(`http://localhost:${port}/index.html`,{waitUntil:'networkidle0'}); const w=ms=>new Promise(r=>setTimeout(r,ms)); await w(500);
+await pg.evaluate(()=>document.getElementById('addRecord').click()); await w(400);
+console.log('etypes:',await pg.evaluate(()=>[...document.querySelectorAll('#typeSeg button')].map(b=>b.dataset.etype+':'+b.textContent.trim())));
+console.log('open:',await pg.evaluate(()=>document.getElementById('entryDialog').open));
+const dump=(label)=>pg.evaluate(()=>[...document.querySelectorAll('#entryDialog input,#entryDialog select,#entryDialog textarea')].map(e=>{const rc=e.getBoundingClientRect();return (e.id||e.type)+' vis='+(rc.width>0&&rc.height>0)+' fs='+getComputedStyle(e).fontSize})).then(r=>console.log(label,JSON.stringify(r)));
+await dump('initial');
+await pg.evaluate(()=>document.querySelector('#typeSeg [data-etype="expense"]').click()); await w(300);
+console.log('open after expense click:',await pg.evaluate(()=>document.getElementById('entryDialog').open));
+await dump('expense');
+await b.close(); srv.close();
