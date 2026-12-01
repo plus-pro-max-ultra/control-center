@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.457 2026-12-01 19:30</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.458 2026-12-01 20:27</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -165,6 +165,9 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 <li>暫存匯入檢核（2026-11-13，v15.18–v15.20 撤回教訓）：提交收錄前逐筆檢核——（1）去重：以原形小寫對現有字庫全部詞條比對（含去除 der/die/das 後比對），重複者依 v14.51「ya→de-287」先例記錄略過、不建新條；（2）核心資料：詞性／複數／音標／釋義須出自該詞本身之詞典條目（de.wiktionary／Duden／DWDS 等），複合詞推定或近義詞條目不算核實，無來源者保留暫存、不收錄；（3）例句僅採已核對來源句，缺句或缺譯標待補，不編造。</li>
 </ul>
 <h2 id="s10">10. 目前狀態</h2>
+<ul>
+<li><strong>2026-12-01（v2.2.458）— 記帳網站：所有記帳類型名稱比照辦理（選填）</strong>：依使用者 phonemsg-01M8RRZH4BZZZ9N7APYG6QNKQB，支出以外的所有類型（收入、應記款四種＋結清、更多/其他分頁、排程）名稱全面改為選填。留空時資料層級存空字串，顯示層級由 dispTitle 依序回退：名稱 → 子分類 → 主分類 → 類型標籤（應記款去掉「應記款・」前綴）。三餐無獨立名稱欄位，餐別本身即名稱，不另動。匯入驗證同步放寬（缺少名稱不再擋），CSV 匯出維持原始值可來回。表單 #txTitle 移除 required 屬性與動態切換。測試 title3.mjs 驗證：支出/收入/代墊空名稱存檔成功、日/紀錄/應記款/結清挑選各處皆顯示回退標題、結清流程無誤、4 筆紀錄完好；regression：loan2 / rn / seg / catdel 全過。commit e3bb88f，部署至 bookkeeping-6d539.web.app，sha256 三檔核對一致。試用站未動。</li>
+</ul>
 <ul>
 <li>記帳 2026-12-01 19:30 控制中心新增「記帳交接與測試工具」（工作代理到期前的交接，非 MM 指示；commit 見 CHANGELOG v2.2.457）：新增 bookkeeping-tests/ 目錄，含 README.md（交接說明：目前部署狀態正式站 main=cdf86dd、設計規則累積六條、三項未解事項、部署與憑證流程但不含密碼）、390px 替身資料庫測試工具（build.sh、stub/fb.js 以 window.__fs 模擬 Firestore、34 支 .mjs 測試腳本與跑法）。已從新位置實跑 title2.mjs 確認工具可用。記帳 App 未變動；控制中心僅新增文件與測試工具，規則未修改。</li>
 <li>記帳 2026-12-01 18:24 新站更新上線「名稱欄標籤與範例文字」（MM 指示：標籤叫名稱就好、範例去掉，經主代理轉述，phonemsg-01M8RJ374G7HNJ0ZWZP52GV74Q。上線依 MM 10:52「做完後直接上線」，主代理判讀沿用，agent-reported；commit cdf86dd，線上 index.html、app.js 與提交內容雜湊一致）：記一筆的「名稱」欄標籤一律顯示「名稱」（移除上一版的「（可留白，預設顯示子分類）」），並移除欄內「例如 月費、薪資…」的範例提示文字。記一筆只有這一個名稱欄（三餐為餐別選單、備註無範例文字），各分頁行為一致：支出仍非必填、留白顯示子分類，收入等其他類型仍必填。設定頁的範例提示（幣別、分類新增）不在本次指示範圍，維持原樣。390px 實測：支出與收入分頁標籤皆為「名稱」、無範例文字，支出可留白儲存、收入空白仍被擋下；版面與其他標準列一致。試用站仍未更新，等 MM 明確同意。僅記帳 App 變動，控制中心規則未修改。</li>
@@ -370,6 +373,14 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.458 — 2026-12-01</h2>
+<h3>記帳網站</h3>
+<ul>
+<li>所有記帳類型名稱比照辦理改為選填（收入、應記款、更多/其他、排程），留空存空字串，顯示時回退：名稱 → 子分類 → 主分類 → 類型標籤</li>
+<li>三餐無名稱欄位，餐別即名稱，維持不變</li>
+<li>匯入驗證放寬允許空名稱來回，CSV 匯出維持原始值</li>
+<li>測試 title3.mjs 全過，regression（loan2/rn/seg/catdel）全過；commit e3bb88f，部署 sha256 核對一致；試用站未動</li>
+</ul>
 <h2>v2.2.457 - 2026-12-01 19:30</h2>
 <ul>
 <li>控制中心：新增 bookkeeping-tests/（記帳交接 README＋390px 替身資料庫測試工具），工作代理到期移交用。記帳 App 未變動；控制中心規則未修改。</li>
