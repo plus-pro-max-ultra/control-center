@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.466 2026-12-03 09:15</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.467 2026-12-03 10:16</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -188,6 +188,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 <p>commit 9f3c4fc（fix-event-pay-date 快轉進 main）。試用站未動。</p>
 <p><strong>版本</strong>：v2.2.461</p>
 <ul>
+<li><strong>2026-12-03（v2.2.467）— 記帳網站：支付方式改名同步已記紀錄</strong>：依使用者 phonemsg-01M8WTN4RN5YKYQ4P0TS2Q1H0Z（改支付方式名稱，之前記下的不會跟著變）：根因＝紀錄以名稱字串存支付方式（transactions.paymentMethod 與 cashMovements[].paymentMethod），設定頁只是一個逗號分隔文字欄，儲存時只換清單、不動紀錄。修正：設定新增「支付方式」清單（編輯／刪除／新增，刪除走站內確認）；編輯開對話框並預覽「會一併把 N 筆已記紀錄改成新名稱」，儲存時以 batch 先更新交易（paymentMethod 與各筆 cashMovements）、設定最後寫（比照分類改名）；新名稱與清單內現有名稱重複則擋下。紀錄中使用、但已不在清單的舊名稱（先前改名留下的）另列「不在清單 · N 筆」，可按編輯改成現有名稱以合併。上線本身不改任何已存資料；只有 MM 在畫面上按儲存改名時才會寫入。舊逗號輸入欄移除。測試：pmrename.mjs（重複擋下、改名同步 paymentMethod 與 cashMovements、舊名合併、新增、聚焦 16px）；rn、zoom4、title3、loan2 回歸過（dead.mjs 於本機導覽逾時，與本次無關，未排除）。commit de25a06，試用站未動。</li>
 <li><strong>2026-12-02（v2.2.464）— 記帳網站：記一筆分類不預設</strong>：依使用者 phonemsg-01M8V3C9RQBH6G5VNTHDFB1EBR（記帳記一筆的類別不要預設）：新增交易時主分類、子分類預設改為「未選擇」（空值），不再自動帶入第一個分類或餐別預設子分類。範圍：支出、收入、應記款、更多（預付／預收）各頁籤；三餐維持餐飲與餐別預設（餐別本身即分類，未被點名）；編輯既有紀錄沿用原分類。未選分類可儲存（資料層級空字串，統計歸「未分類」，與既有規則一致）。測試：nocat.mjs（三餐預設、支出頁籤皆未選擇、空分類可存）；seg、title3、loan2、rn、datefix 回歸全過。commit 7fd09e5，試用站未動。</li>
 <li><strong>2026-12-01（v2.2.460）— 記帳網站：首頁顏色位置修正＋分類按鍵靠右</strong>：（1）依 phonemsg-01M8S0DX2WJ1M3S454JFS2N5XJ，v2.2.459 把符號色放錯位置——MM 指的是加入今日支出後出現的紀錄圖卡（rowHtml 列），不是頂部「今日花費／預算」卡。修正：頂卡數字回中性白字（hero、預算已用/總額），rowHtml 負數金額加 expense 紅（原本只有收入綠、負數白字）；首頁應記款列的正綠負紅保留（MM 未點名，可再議）。快取疑慮排查：網站無 service worker，Firebase hosting 對所有檔案回 Cache-Control: no-cache，每次載入都重新驗證，理論上不會看到舊版。（2）依 phonemsg-01M8S0F9851W1ZV4HT1NAQB9BC：設定分類管理的編輯/刪除按鍵靠右對齊——根因是 .catrow 本身為 flex 容器使 .l1 縮成內容寬，補 .rrow.catrow &gt; .l1 { width: 100% }，全列按鍵右緣對齊（量測 gap=0.0 且全列一致）。測試：homecolor.mjs（頂卡白、列紅綠）、catalign.mjs（對齊）全過；title3/loan2 回歸過。commit 02155d0，部署 sha256 核對一致，390px 截圖驗證。試用站未動。</li>
 </ul>
@@ -402,6 +403,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.467 - 2026-12-03 10:20</h2>
+<ul>
+<li>記帳網站（提交 de25a06）：支付方式改名同步已記紀錄。根因＝紀錄以名稱字串存支付方式（transactions.paymentMethod 與 cashMovements[].paymentMethod），設定頁只是一個逗號分隔文字欄，儲存時只換清單、不動紀錄。修正：設定新增「支付方式」清單（編輯／刪除／新增，刪除走站內確認）；編輯開對話框並預覽「會一併把 N 筆已記紀錄改成新名稱」，儲存時以 batch 先更新交易（paymentMethod 與各筆 cashMovements）、設定最後寫（比照分類改名）；新名稱與清單內現有名稱重複則擋下。紀錄中使用、但已不在清單的舊名稱（先前改名留下的）另列「不在清單 · N 筆」，可按編輯改成現有名稱以合併。上線本身不改任何已存資料；只有 MM 在畫面上按儲存改名時才會寫入。舊逗號輸入欄移除。測試：pmrename.mjs（重複擋下、改名同步 paymentMethod 與 cashMovements、舊名合併、新增、聚焦 16px）；rn、zoom4、title3、loan2 回歸過（dead.mjs 於本機導覽逾時，與本次無關，未排除）。commit de25a06，試用站未動。</li>
+</ul>
 <h2>v2.2.466 - 2026-12-03 09:15</h2>
 <ul>
 <li>記錄字庫 v15.71（提交 e907567）：日文第 24 課 30 字的來源例句回補。僅使用 Tatoeba 已有日文句與其直接中文譯文，48 句入庫、涵蓋 27 個詞條（21 字補齊 2 句、6 字 1 句：キーボード、ログイン、接続、受信、通知、電源）；マウス、電波、送信 查無合格來源，維持「待補」，不編造。1 句（登録）來源中文譯文與詞義不符，中文標為待補。§8 例句缺口快照同步更新（361 句／234 條；zhPending 292）。線上版號連續 3 次重新抓取確認。規則查核：已抓取遠端，CONTROL.md 與上一條（v2.2.465）之後無他人更動；規則內容未修改，僅更新快照。</li>
