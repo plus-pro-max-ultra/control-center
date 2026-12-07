@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.475 2026-12-07 09:11</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.476 2026-12-07 13:14</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -408,6 +408,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.476 - 2026-12-07 13:14</h2>
+<ul>
+<li>記錄字庫 v15.77（提交 6e35190）：修復每日課程列表捲動位置問題（MM 2026-12-07 13:11 回報：點進課程往下滑、按返回後課程列表不在原位而隨之下捲）。原因：列表與課程內容共用同一捲動容器，進入課程時未記錄列表位置、返回時容器停在課程的捲動處。修正：點課程列時記錄列表捲動位置並在進入課程時回到頂部；返回列表時還原記錄位置；既有「從單字詳情返回課程」之捲動還原不變。驗證：本機與線上皆以 390px 實機寬度操作核對——列表捲至 1200px、進入課程頂部 0px、課程內捲至 2500px、返回後還原 1200px，兩次結果一致並截圖存證。規則查核：已抓取遠端，v2.2.475 之後無他人更動；規則內容未修改。</li>
+</ul>
 <h2>v2.2.475 - 2026-12-07 09:12</h2>
 <ul>
 <li>§8 例句缺口快照更新至 v15.76 口徑（2026-12-07 09:11 對字庫原始檔逐條複核）：缺口 376 句／244 詞條（日文 338／214、德文 38／30）不變，詞條總數 2439（日文 1726、德文 713）不變，例句總數 4502（日文 3114、德文 1388），例句中文待補（zhPending）307 句（日文 218、德文 89）不變；v15.75 與 v15.76 僅新增課程內容，無詞條或例句更動。前一快照（2026-12-05 09:40）已依慣例標註取代。規則查核：已抓取遠端，v2.2.474 之後無他人更動；本次僅更新快照數字與日期，規則內容未修改。</li>
