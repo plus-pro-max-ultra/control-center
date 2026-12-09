@@ -25,7 +25,7 @@ nav.anchors a:active{background:var(--accent-soft)}
 .changelog h2{font-size:15px;margin:16px 0 6px;color:var(--ink);border-bottom:none}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-align:center}
 </style></head><body>
-<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.481 2026-12-09 06:49</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
+<header class="topbar"><strong>控制中心</strong><span class="ver">v2.2.482 2026-12-09 14:45</span><span class="spacer"></span><a href="https://github.com/plus-pro-max-ultra/control-center/edit/main/CONTROL.md" target="_blank" rel="noreferrer">編輯</a></header>
 <main class="wrap">
 <nav class="anchors"><a href="#s1">1 使用者背景</a><a href="#s2">2 對話邏輯</a><a href="#s3">3 資訊呈現</a><a href="#s4">4 工作方式</a><a href="#s5">5 部署架構</a><a href="#s6">6 單字架構</a><a href="#s7">7 遠方誌</a><a href="#s8">8 每日任務</a><a href="#s9">9 資料規則</a><a href="#s10">10 目前狀態</a><a href="#s11">11 修改方式</a><a href="#log">更新紀錄</a></nav>
 <div class="doc"><h1>控制中心（Control Center）</h1>
@@ -75,7 +75,8 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 <li>分支優先規則（MM 2026-11-04 01:01:01，iMessage 原文已核對）：「以後任何更動都先到分支上⋯正式轉移到main必須經過正式批准」——任何更動先提交至分支，附更動日誌（避免正式上線時清理遺漏）；合併 main 須 MM 正式明確批准。適用範圍經 MM 兩次澄清：2026-11-04 02:15 澄清單字系統（Shinnigammi-vocab）不經分支關卡、依下條直接上線規則發布；2026-11-04 09:04（iMessage 原文已核對）「控制中心及單字的更新皆為自動推送，僅遠方誌須經手動核准」——控制中心更新亦改為自動推送（依既有規則直接發布 main，不再逐次等待批准）；僅遠方誌（remote-journal，含架構改版與每日出刊）維持分支優先；2026-11-04 23:46 MM 再澄清（iMessage 原文已核對）：「文章和任何更新都可以先上線分支（不需批准），待批准之後才推送到正式版」——遠方誌文章與任何更新之審閱分支推送不須批准，僅推送至 Cloudflare 正式版（更新 main／正式上線）須 MM 正式明確批准；2026-11-05 00:17 MM 指定 GitHub Pages 改作工作預覽，任何預覽更新不須批准，已完成稿件可放 gh-pages；未成型資料放 work-in-progress。核准後以完整 gh-pages 版本更新 main，保留全部 MM 修改（詳見 §7）。</li>
 <li>單字系統直接上線規則（MM 2026-11-04 02:15:15，iMessage 原文已核對）：「這屬於德文單字，單字系統更新直接上線（相關規定均遵照控制中心）」——單字頁（Shinnigammi-vocab）更新不經分支批准關卡，在控制中心既有規則下直接發布至 main 上線：來源查核、基本形、去重、詞條欄位與例句 待補 規則照舊；MM 明確需求即時發布，功能類更新驗證後 15 分鐘發布；每次發布附控制中心同步記錄。此為分支優先規則之範圍澄清，非廢止該規則。</li>
 <li>部署規則（MM 2026-10-22）：不使用 Instinct 內建的網頁部署；網站一律用 GitHub repo + GitHub Pages。</li>
-<li>Repos：plus-pro-max-ultra/Shinnigammi-vocab（單字頁）、plus-pro-max-ultra/control-center（本文件與本站）、plus-pro-max-ultra/remote-journal（遠方誌）。</li>
+<li>Repos：plus-pro-max-ultra/Shinnigammi-vocab（單字頁）、plus-pro-max-ultra/control-center（本文件與本站）、plus-pro-max-ultra/remote-journal（遠方誌）、plus-pro-max-ultra/documents（公開文件庫）。</li>
+<li>公開文件庫發布規則（MM 2026-12-09 指示，經主對話轉達）：plus-pro-max-ultra/documents（Pages https://plus-pro-max-ultra.github.io/documents/）為完成的公告與計畫以 PDF 發布之處。僅發布完成版；索引頁只顯示各文件最新版，舊版移至註明日期之存檔；每份文件標版本與日期；設計更動前先提供索引頁截圖給 MM 過目；標記類別（財務、狀態／紀錄、未刊遠方誌草稿、工作日誌）未經 MM 決定一律不發布。推送用獨立 fine-grained token（僅限 documents repo，2027-03-09 到期），與單字頁及遠方誌憑證分開；憑證值不寫入任何文件或記錄。</li>
 <li>單字頁發布流程：原始碼（頁面程式、單字資料、樣式與模板）存於 repo，repo 是唯一來源；每次發布由程式將資料與版本戳產出單一 index.html，推送前以自動化瀏覽器跑 18 項檢查，0 頁面錯誤才推送。Pages 從 main 根目錄發佈，部署延遲約 1-2 分鐘，以帶隨機參數的網址驗證版本戳。</li>
 <li>推送用 MM 的 fine-grained PAT（vocab，Contents read/write，範圍涵蓋兩個 repo，約 90 天效期，2026-10-20 建立）。遠方誌使用獨立的發佈存取權（僅限 remote-journal），與單字頁的發佈憑證分開。</li>
 <li>公開頁面本身唯讀；所有編輯一律透過 GitHub 檔案或對話指令。</li>
@@ -459,6 +460,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </ul></div>
 <p class="section-label">CHANGELOG</p>
 <div class="doc changelog" id="log"><h1>更新紀錄</h1>
+<h2>v2.2.482 - 2026-12-09 14:45</h2>
+<ul>
+<li>新增公開文件庫條（MM 2026-12-09 指示，經主對話轉達）：plus-pro-max-ultra/documents（Pages https://plus-pro-max-ultra.github.io/documents/）為完成的公告與計畫以 PDF 發布之處。規則：僅發布完成版；索引頁只顯示最新版，舊版移至註明日期之存檔；每份文件標版本與日期；設計更動前先給 MM 看索引頁截圖；標記類別（財務、狀態／紀錄、未刊遠方誌草稿、工作日誌）未經 MM 決定不發布。推送用獨立 fine-grained token（僅限 documents repo，2027-03-09 到期），憑證值不記錄於任何文件。§5 Repos 清單同步加入該 repo。規則查核：已抓取遠端，v2.2.481 之後無他人更動；本次規則更動僅為本條；依 §5 自動推送規則發布。</li>
+</ul>
 <h2>v2.2.481 - 2026-12-09 06:49</h2>
 <ul>
 <li>發布德文第 26 課（2026-12-09-de，字庫 v15.79）：als vs wenn（過去的「當～的時候」；als 用於一次性已結束的過去事件、wenn 用於現在／未來／過去重複事件），承接第 24 課 war/hatte 與第 25 課情態動詞過去式之過去時間軸；複習 8 字（das Kind・das Jahr・die Zeit・der Geburtstag・besuchen・anrufen・studieren・fahren），各附 als/wenn 複習句，練習 8 題含造句作業；無新增詞條。§8 例句缺口快照更新至 v15.79 口徑（數字不變）。規則查核：已抓取遠端，v2.2.480 之後無他人更動；本次僅新增課程並更新快照日期，規則內容未修改。</li>
