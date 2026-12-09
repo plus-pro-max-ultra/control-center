@@ -48,7 +48,7 @@
 - 單字系統直接上線規則（MM 2026-11-04 02:15:15，iMessage 原文已核對）：「這屬於德文單字，單字系統更新直接上線（相關規定均遵照控制中心）」——單字頁（Shinnigammi-vocab）更新不經分支批准關卡，在控制中心既有規則下直接發布至 main 上線：來源查核、基本形、去重、詞條欄位與例句 待補 規則照舊；MM 明確需求即時發布，功能類更新驗證後 15 分鐘發布；每次發布附控制中心同步記錄。此為分支優先規則之範圍澄清，非廢止該規則。
 - 部署規則（MM 2026-10-22）：不使用 Instinct 內建的網頁部署；網站一律用 GitHub repo + GitHub Pages。
 - Repos：plus-pro-max-ultra/Shinnigammi-vocab（單字頁）、plus-pro-max-ultra/control-center（本文件與本站）、plus-pro-max-ultra/remote-journal（遠方誌）、plus-pro-max-ultra/documents（公開文件庫）。
-- 公開文件庫發布規則（MM 2026-12-09 指示，經主對話轉達）：plus-pro-max-ultra/documents（Pages https://plus-pro-max-ultra.github.io/documents/）為完成的公告與計畫以 PDF 發布之處。僅發布完成版；索引頁只顯示各文件最新版，舊版移至註明日期之存檔；每份文件標版本與日期；設計更動前先提供索引頁截圖給 MM 過目；標記類別（財務、狀態／紀錄、未刊遠方誌草稿、工作日誌）未經 MM 決定一律不發布。推送用獨立 fine-grained token（僅限 documents repo，2027-03-09 到期），與單字頁及遠方誌憑證分開；憑證值不寫入任何文件或記錄。
+- 公開文件庫發布規則（MM 2026-12-09 指示，經主對話轉達；同日 18:09 修訂草稿規則）：plus-pro-max-ultra/documents（Pages https://plus-pro-max-ultra.github.io/documents/）為公告與計畫以 PDF 發布之處。資料夾依專案／主題分層（結構佈局待 MM 核准）；每專案設 drafts 子資料夾，草稿與正式版並存、草稿明確標示為草稿；最新正式版置於顯著位置，舊正式版移至註明日期之存檔；每份文件標版本與日期；設計更動前先提供索引頁截圖給 MM 過目；標記類別（財務、狀態／紀錄、未刊遠方誌草稿、工作日誌）未經 MM 決定一律不發布；遠方誌草稿留在 GitHub（remote-journal），不進文件庫。推送用獨立 fine-grained token（僅限 documents repo，2027-03-09 到期），與單字頁及遠方誌憑證分開；憑證值不寫入任何文件或記錄。
 - 單字頁發布流程：原始碼（頁面程式、單字資料、樣式與模板）存於 repo，repo 是唯一來源；每次發布由程式將資料與版本戳產出單一 index.html，推送前以自動化瀏覽器跑 18 項檢查，0 頁面錯誤才推送。Pages 從 main 根目錄發佈，部署延遲約 1-2 分鐘，以帶隨機參數的網址驗證版本戳。
 - 推送用 MM 的 fine-grained PAT（vocab，Contents read/write，範圍涵蓋兩個 repo，約 90 天效期，2026-10-20 建立）。遠方誌使用獨立的發佈存取權（僅限 remote-journal），與單字頁的發佈憑證分開。
 - 公開頁面本身唯讀；所有編輯一律透過 GitHub 檔案或對話指令。
